@@ -1,0 +1,24 @@
+name: Usulkan fitur
+description: Ceritakan apa yang ingin kamu lakukan saat bermain atau siaran.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Apa kendala yang kamu alami?
+      description: Ceritakan kapan kendala muncul. Hindari nama akun dan isi chat pribadi.
+      placeholder: Saat memakai satu monitor, saya sering melewatkan pertanyaan ketika sedang fokus bermain.
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: Bagaimana fitur ini sebaiknya bekerja?
+      description: Jelaskan perubahan yang kamu inginkan dan bagaimana kamu tahu fitur itu membantu.
+    validations:
+      required: true
+  - type: textarea
+    id: workaround
+    attributes:
+      label: Apa yang sudah kamu coba?
+      description: Jika ada, sebutkan pengaturan atau cara lain yang sekarang kamu pakai.

@@ -1,23 +1,45 @@
-# TikChat Native
+<h1 align="center">TikChat Native</h1>
 
-Baca chat TikTok LIVE di atas game tanpa membuka tab browser. TikChat berjalan sebagai satu jendela Windows yang tetap di depan dan meneruskan klik ke game. Dibuat dengan Rust, Win32, Direct2D dan DirectWrite untuk streamer yang memakai satu monitor.
+<p align="center">
+  Baca chat TikTok LIVE sambil main di satu monitor.<br>
+  Chat tetap di depan, klik tetap masuk ke game.
+</p>
 
-**v1.0.0 Stable** · Windows x64 · [Catatan rilis](CHANGELOG.md) · [Panduan pintasan](#pintasan-mode-game) · [Lisensi AGPL-3.0-only](LICENSE)
+<p align="center">
+  <a href="https://github.com/PopAdams/TikChat-Native/releases/tag/v1.0.0"><img alt="Rilis stabil v1.0.0" src="https://img.shields.io/badge/stable-v1.0.0-60ead6?labelColor=171f33"></a>
+  <a href="https://github.com/PopAdams/TikChat-Native/actions/workflows/windows.yml"><img alt="Status tes Windows x64" src="https://github.com/PopAdams/TikChat-Native/actions/workflows/windows.yml/badge.svg?branch=main"></a>
+  <a href="LICENSE"><img alt="Lisensi AGPL-3.0-only" src="https://img.shields.io/badge/lisensi-AGPL--3.0--only-b3bffc?labelColor=171f33"></a>
+</p>
 
-![Contoh Mode Game dengan data simulasi](Pratinjau/Mode-Game.png)
+<p align="center">
+  <a href="https://github.com/PopAdams/TikChat-Native/releases/download/v1.0.0/TikChat-Native-v1.0.0-windows-x64.zip"><img src=".github/unduh.svg" width="254" alt="Unduh TikChat Native untuk Windows x64 (ZIP)"></a><br>
+  <sub>Portable · 2,66 MB · <a href="https://github.com/PopAdams/TikChat-Native/releases/download/v1.0.0/TikChat-Native-v1.0.0-windows-x64.zip.sha256">SHA-256</a> · <a href="CHANGELOG.md">Catatan rilis</a></sub>
+</p>
 
-## Unduh dan jalankan
+![Simulasi Mode Game dengan chat di kiri atas serta gift, follow, join dan like di area terpisah](Pratinjau/Mode-Game.png)
 
-1. Buka **Releases** di halaman repo, lalu pilih **v1.0.0**.
-2. Di bagian **Assets**, unduh `TikChat-Native-v1.0.0-windows-x64.zip`. Ekstrak ZIP ke folder pilihan.
-3. Tutup TikChat versi lama, lalu jalankan **TikChat Native 1.0.0.exe**. Tidak perlu memasang Rust untuk menjalankan versi portable.
+[Mulai bermain](#mulai-bermain) · [Pengaturan OBS](#game-dan-obs) · [Pintasan](#pintasan-mode-game) · [Panduan lengkap](#panduan-lengkap) · [Bantuan](#bantuan)
 
-Jika pindah dari RC 1, preferensi lama tetap terbaca. Jika fitur **Mulai bersama Windows** aktif, matikan dari aplikasi lama dan aktifkan kembali di aplikasi baru agar lokasi EXE sesuai.
+## Mulai bermain
+
+1. [Unduh ZIP untuk Windows x64](https://github.com/PopAdams/TikChat-Native/releases/download/v1.0.0/TikChat-Native-v1.0.0-windows-x64.zip), ekstrak semua file, lalu jalankan **TikChat Native 1.0.0.exe**. Tidak perlu memasang Rust atau membuka tab browser.
+2. Pindahkan panel ke sudut yang tidak menutupi HUD game. Tarik pojok kanan bawah untuk mengatur ukuran. Mode Game mengikuti posisi dan ukuran panel.
+3. Atur **Teks game** dan **Latar teks**. Pilih **Coba 10 detik** untuk melihat simulasi sebelum siaran. Panel kembali otomatis.
+4. Saat LIVE, tempel @username atau tautan TikTok dan klik **Hubungkan**. Aktifkan **Mode Game** untuk langsung melihat chat di atas game.
+
+> **Catatan Windows** — EXE v1.0.0 belum ditandatangani secara digital. Unduh dari [rilis proyek ini](https://github.com/PopAdams/TikChat-Native/releases/tag/v1.0.0) dan periksa checksum sebelum menjalankannya.
+
+<details>
+<summary>Memperbarui dari Beta atau RC 1</summary>
+
+Tutup versi lama sebelum menjalankan Stable. Pengaturan RC 1 tetap terbaca dan pengaturan Beta dimigrasikan jika profil baru belum tersedia. Jika fitur **Mulai bersama Windows** aktif, matikan dari aplikasi lama dan aktifkan kembali di aplikasi baru agar lokasi EXE sesuai.
+
+</details>
 
 <details>
 <summary>Periksa integritas ZIP dengan PowerShell</summary>
 
-Unduh juga file `.sha256` dari rilis yang sama. Jalankan perintah ini di folder tempat kedua file disimpan.
+Unduh juga [file checksum](https://github.com/PopAdams/TikChat-Native/releases/download/v1.0.0/TikChat-Native-v1.0.0-windows-x64.zip.sha256). Jalankan perintah ini di folder tempat kedua file disimpan.
 
 ```powershell
 $zip = "TikChat-Native-v1.0.0-windows-x64.zip"
@@ -25,20 +47,19 @@ $expected = (Get-Content -LiteralPath "$zip.sha256" -Raw).Split(" ")[0]
 (Get-FileHash -LiteralPath $zip -Algorithm SHA256).Hash -eq $expected
 ```
 
-Hasil `True` berarti isi ZIP sesuai dengan checksum yang diunduh.
+Hasil `True` berarti isi ZIP sesuai dengan checksum yang diunduh. Jika hasilnya `False`, jangan jalankan EXE. Unduh ulang kedua file dari rilis yang sama.
 
 </details>
 
-## Mulai
+## Game dan OBS
 
-1. Sesuaikan ukuran panel sebelum masuk ke game. Membuka aplikasi dua kali akan menampilkan kembali panel yang sudah berjalan.
-2. Seret bilah judul untuk memindahkan panel atau gunakan tombol sudut di **Pengaturan → Jendela & overlay**. Tarik ujung kanan bawah untuk mengubah ukuran. Klik angka di samping slider, ketik nilainya, lalu tekan **Enter**.
-3. Pilih **Coba 10 detik** untuk melihat contoh chat di atas game. Panel kembali otomatis.
-4. Saat akun sedang LIVE, ketik atau tempel username, @username, atau link TikTok lengkap dengan **Ctrl + V**, lalu tekan **Hubungkan**. Mode Game aktif otomatis jika sakelarnya menyala.
-5. **Ctrl + Shift + F8** berganti antara panel dan Mode Game selama tersambung. Klik ikon tray untuk membuka panel jika pintasan dipakai aplikasi lain. Klik kanan ikon untuk keluar.
-6. Klik **Stop** untuk memutus koneksi. Ringkasan ditampilkan setelah sesi berakhir. Pilih **Lihat chat** untuk melihat riwayat, **Simpan .txt** untuk memilih tujuan ekspor, atau **×** untuk kembali ke beranda.
+| Di mana | Pengaturan yang disarankan |
+| --- | --- |
+| Game | Pilih **Borderless Fullscreen** atau **Windowed**. Fullscreen eksklusif bisa menutupi overlay. |
+| TikChat | Biarkan **Izinkan Display Capture** mati. Aktifkan **Mode hemat** bila perlu. |
+| OBS | Pilih **Game Capture** untuk game yang dimainkan. Matikan **Capture third-party overlays**. |
 
-Pilih **Borderless Fullscreen** atau **Windowed**. Fullscreen eksklusif dapat menutupi jendela desktop. Untuk OBS gunakan Game Capture yang diarahkan ke game, matikan Capture third-party overlays dan biarkan Izinkan Display Capture mati. Verifikasi dengan rekaman singkat sebelum siaran. Izin tangkapan bergantung pada versi Windows, game, dan cara capture.
+**Sebelum LIVE**, rekam pratinjau 10 detik di OBS dan putar hasilnya. Pastikan chat terlihat di monitor dan tidak muncul di rekaman. Hasilnya bergantung pada Windows, game, dan sumber tangkapan. Suara notifikasi bisa ikut terekam melalui audio desktop.
 
 ## Pintasan Mode Game
 
@@ -56,7 +77,18 @@ Jeda membekukan komentar di layar dan membuka antrean terpisah sampai 200 pesan.
 
 Untuk mengganti pintasan, buka **Pengaturan → Pintasan keyboard** dan klik tombol berwarna. Pilih huruf, angka, F1–F11, Home, End, Page Up atau Page Down. Ctrl + Shift tetap digunakan. Tekan Esc untuk batal. Ikon tray bisa membuka panel jika terjadi benturan pintasan.
 
-## Chat dan notifikasi
+## Panduan lengkap
+
+<p align="center">
+  <img src="Pratinjau/Tampilan-Chat.png" width="30%" alt="Mengatur font dan latar teks di TikChat">
+  <img src="Pratinjau/Jeda.png" width="30%" alt="Chat yang dijeda dengan antrean satu pesan">
+  <img src="Pratinjau/Ringkasan.png" width="30%" alt="Ringkasan setelah LIVE berakhir">
+</p>
+
+<details>
+<summary><b>Panel, chat dan notifikasi</b></summary>
+
+Seret bilah judul atau pilih tombol sudut di **Pengaturan → Jendela & overlay**. Untuk mengatur angka dengan tepat, klik nilai di samping slider, ketik angkanya dan tekan **Enter**. Membuka aplikasi dua kali akan menampilkan kembali panel yang sudah berjalan. Klik kanan ikon tray untuk keluar.
 
 Mode Game meneruskan klik ke game dan menempati batas jendela yang sama dengan panel. Komentar tetap ada tanpa batas waktu. Komentar baru menggeser komentar lama saat ruang habis. Tiap tab menyimpan 5–40 baris sesuai pengaturan. Gulir di panel untuk membaca riwayat.
 
@@ -67,7 +99,10 @@ Mode Game meneruskan klik ke game dan menempati batas jendela yang sama dengan p
 - **Statistik mini** menyediakan status koneksi, penonton saat ini dan puncaknya, like, follow baru, chat, gift dan durasi. Status awal ditampilkan saat koneksi bermasalah.
 - Jika sambungan terputus setelah masuk LIVE, aplikasi mencoba lagi setelah 15, 30 dan 60 detik untuk gangguan sementara. Saat LIVE berakhir di Mode Game, buka panel untuk melihat ringkasan tanpa mengganggu game.
 
-## Aplikasi dan performa
+</details>
+
+<details>
+<summary><b>Performa, profil dan diagnostik koneksi</b></summary>
 
 Buka **Pengaturan → Aplikasi & performa**. Ketiga pilihan berikut mati secara bawaan.
 
@@ -83,7 +118,12 @@ Menu **Diagnostik koneksi** menampilkan durasi, waktu sejak aktivitas terakhir, 
 
 Opsi **Koneksi otomatis → Terus coba sambungkan** melanjutkan percobaan tiap 60 detik setelah tiga percobaan biasa, selama gangguan bersifat sementara. Berlaku mulai sambungan berikutnya. Akun offline, pembatasan layanan, dan kesalahan akses bisa menghentikan percobaan. Batalkan lewat panel.
 
-## Fitur opsional
+</details>
+
+<details>
+<summary><b>Preset game, suara, koneksi otomatis dan ringkasan LIVE</b></summary>
+
+Klik **Stop** untuk memutus koneksi. Pada ringkasan, pilih **Lihat chat** untuk membuka riwayat, **Simpan .txt** untuk mengekspor ringkasan atau **×** untuk kembali ke beranda.
 
 **Preset game** menyimpan hingga 16 tata letak termasuk posisi, ukuran, font dan latar teks. Atur tampilan, beri nama, lalu simpan. Klik nama untuk menerapkan. Simpan dengan nama yang sama untuk memperbarui. Pilih file game atau masukkan nama proses seperti `game.exe` untuk deteksi otomatis. Saat diaktifkan, deteksi hanya membaca nama aplikasi di depan setiap dua detik di luar pengaturan. Aplikasi tidak menjalankan file game.
 
@@ -93,13 +133,27 @@ Opsi **Koneksi otomatis → Terus coba sambungkan** melanjutkan percobaan tiap 6
 
 **Ringkasan** memakai data yang berhasil diterima selama sesi. Like baru adalah selisih angka terakhir dan pertama yang diterima. Chat dan gift mengikuti filter lokal. Peringkat tiga teratas dan label chat pertama melacak hingga 10.000 akun per sesi. Ekspor manual berisi akun siaran, angka sesi dan nama penonton paling aktif tanpa isi chat. Aplikasi tidak otomatis menulis ringkasan ke disk.
 
-## Data dan koneksi
+</details>
+
+<details>
+<summary><b>Data lokal dan layanan pihak ketiga</b></summary>
 
 TikChat Native menyimpan preferensinya sendiri di `%APPDATA%\TikChat Native\settings-v1.json` dengan cadangan `settings-v1.bak`. Saat profil Stable atau RC 1 belum ada, pengaturan Beta dari `settings.json` dibaca tanpa menimpa file tersebut. Log `diagnostics.log` dibatasi 64 KiB dan hanya memuat waktu serta kode kesalahan. Preferensi ini termasuk akun utama, daftar kata dan nama akun, serta lokasi file suara yang kamu isi. Aplikasi tidak menyimpan komentar ke disk. Jika profil Native belum tersedia, aplikasi mencoba membaca pengaturan TikChat Overlay lama. Pengaturan posisi menggunakan area kerja layar utama.
 
 Koneksi hanya membaca LIVE publik menggunakan [tiktok-live-connector-rust 0.2.0](https://docs.rs/crate/tiktok-live-connector-rust/0.2.0). Ini konektor komunitas yang bergantung pada TikTok dan layanan pihak ketiga Euler Stream. Akses atau kuota dapat berubah. Sebagian lookup cadangan dibatasi penyedia. Tidak ada kolom kata sandi, cookie atau token TikTok. Kode ini tidak mengirim komentar, like atau hadiah.
 
+</details>
+
+## Bantuan
+
+- [Laporkan bug](https://github.com/PopAdams/TikChat-Native/issues/new?template=bug.yml) dengan versi TikChat, versi Windows dan langkah untuk mengulanginya.
+- [Usulkan fitur](https://github.com/PopAdams/TikChat-Native/issues/new?template=feature.yml) dengan contoh situasi saat bermain atau siaran.
+
+Laporan bersifat publik. Samarkan nama akun dan isi chat. Simpan file profil, cookie, token serta log lengkap untuk diri sendiri.
+
 ## Pengembangan di Windows
+
+TikChat menggunakan Rust, Win32, Direct2D dan DirectWrite. [GitHub Actions](https://github.com/PopAdams/TikChat-Native/actions/workflows/windows.yml) menjalankan tes dan memeriksa versi EXE pada setiap push ke `main` dan pull request menuju `main`.
 
 Jalankan `.\build.ps1 -Test` di PowerShell untuk menjalankan tes dan menghasilkan EXE portable. Script memilih toolchain lokal di `.tools` jika tersedia. Untuk komputer lain siapkan Rust 1.100 atau lebih baru dengan MSVC dan Windows SDK atau toolchain GNU dengan MinGW-w64 dan windres. Cargo mengunduh dependensi yang dikunci di Cargo.lock. Folder .tools dan target tidak dibutuhkan untuk memakai EXE.
 

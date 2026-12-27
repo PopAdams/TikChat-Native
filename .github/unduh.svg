@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="254" height="46" viewBox="0 0 254 46" role="img" aria-label="Unduh ZIP untuk Windows x64">
+  <rect x=".5" y=".5" width="253" height="45" rx="11" fill="#60ead6" stroke="#25c7b5"/>
+  <g stroke="#10182b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <path d="M27 13v13m-5-5 5 5 5-5m-13 6v4h16v-4"/>
+    <path opacity=".25" stroke-width="1" d="M135 12v22"/>
+  </g>
+  <g font-family="Segoe UI,DejaVu Sans,sans-serif" text-anchor="middle" fill="#10182b">
+    <text x="87" y="28" font-size="14" font-weight="700">Unduh ZIP</text>
+    <text x="194" y="28" font-size="13" font-weight="600">Windows x64</text>
+  </g>
+</svg>

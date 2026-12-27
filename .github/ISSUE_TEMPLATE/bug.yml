@@ -1,0 +1,50 @@
+name: Laporkan bug
+description: Beri tahu kami bagian TikChat yang tidak bekerja seperti yang kamu harapkan.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Laporan ini terbuka untuk umum. Samarkan nama akun dan isi chat pada gambar.
+        Jangan unggah profil, token, cookie atau log lengkap.
+  - type: input
+    id: version
+    attributes:
+      label: Versi TikChat dan Windows
+      description: Lihat versi aplikasi di Pengaturan → Tentang.
+      placeholder: TikChat 1.0.0, Windows 11 24H2
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Di mana masalahnya muncul?
+      options:
+        - Membuka aplikasi
+        - Koneksi TikTok LIVE
+        - Chat dan notifikasi
+        - Mode Game dan pintasan
+        - Rekaman atau siaran OBS
+        - Pengaturan dan preset
+        - Performa atau suara
+        - Lainnya
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Bagaimana cara mengulangi masalahnya?
+      description: Jika terkait game, sertakan mode layar dan jenis sumber OBS yang kamu pakai.
+      placeholder: |
+        1. Buka game dalam mode Borderless Fullscreen.
+        2. Pilih Coba 10 detik di TikChat.
+        3. Kembali ke game.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: Apa yang terjadi dan apa yang kamu harapkan?
+      description: Sertakan pesan kesalahan jika ada. Untuk masalah LIVE, sebutkan apakah pratinjau juga bermasalah.
+    validations:
+      required: true
