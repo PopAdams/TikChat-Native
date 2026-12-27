@@ -1,0 +1,26 @@
+TikChat Native untuk Windows x64
+
+1. Ekstrak seluruh isi ZIP dan tutup versi TikChat yang lain.
+2. Jalankan TikChat Native dari folder hasil ekstraksi.
+3. Atur posisi panel dan pilih Coba 10 detik untuk melihat overlay.
+4. Masukkan @username TikTok yang sedang LIVE dan klik Hubungkan.
+5. Gunakan mode Borderless Fullscreen di game jika overlay tertutup.
+
+Pintasan bawaan
+Ctrl + Shift + F8       Beralih antara panel dan Mode Game
+Ctrl + Shift + F9       Menjeda chat atau kembali ke pesan terbaru
+Ctrl + Shift + PgDn     Membaca satu pesan saat chat dijeda
+Ctrl + Shift + F10      Menampilkan atau menyembunyikan overlay
+Ctrl + Shift + F11      Menampilkan atau menyembunyikan statistik
+
+Jika pintasan bentrok, klik ikon TikChat di tray Windows. Ubah tombol
+melalui Pengaturan > Pintasan keyboard.
+
+Pengaturan lokal disimpan di %APPDATA%\TikChat Native.
+Gunakan Pengaturan > Aplikasi & performa untuk membuat cadangan profil.
+Cek rekaman OBS terlebih dahulu sebelum siaran. Suara notifikasi juga
+bisa ikut direkam jika OBS menangkap audio desktop.
+
+TikChat Native memakai konektor komunitas untuk siaran publik.
+Kode sumber dan dokumentasi tersedia di repo GitHub asal rilis ini.
+Lisensi aplikasi ada di file LICENSE.

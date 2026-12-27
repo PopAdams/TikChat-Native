@@ -1,0 +1,26 @@
+# Local build tools and generated packages
+/.tools/
+/target/
+/dist/
+*.exe
+*.zip
+*.pdb
+*.bgra
+
+# Local profiles, exported summaries and diagnostics
+*.log
+*.bak
+*.tmp
+/settings*.json
+/TikChat-*.json
+/TikChat-*.txt
+/.env
+/.env.*
+/RC1.md
+
+# Editor and OS files
+/.idea/
+/.vscode/
+Thumbs.db
+Desktop.ini
+.DS_Store
